@@ -1,0 +1,23 @@
+```http
+PATCH /v1/monitors/dns/{monitorId} HTTP/1.1
+Host: cloud.appwrite.io
+Content-Type: application/json
+Accept: application/json
+X-Appwrite-Response-Format: 2.8.0
+X-Appwrite-Project: <YOUR_PROJECT_ID>
+
+{
+  "name": "<NAME>",
+  "domain": "example.com",
+  "record": "A",
+  "resolver": "1.1.1.1",
+  "rules": ["{\"method\":\"or\", \"values\":[{\"method\":\"equal\", \"attribute\":\"answers\", \"values\":[0]}, {\"method\":\"greaterThan\", \"attribute\":\"latency\", \"values\":[1000]}]}"],
+  "interval": 60,
+  "timeout": 10,
+  "cooldown": 300,
+  "enabled": true,
+  "notify": ["owner"],
+  "severity": "info",
+  "escalationId": "<ESCALATION_ID>"
+}
+```
