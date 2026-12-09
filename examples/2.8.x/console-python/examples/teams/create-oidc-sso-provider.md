@@ -1,0 +1,26 @@
+```python
+from appwrite_console.client import Client
+from appwrite_console.services.teams import Teams
+from appwrite_console.models import SsoProvider
+
+client = Client()
+client.set_endpoint('https://<REGION>.cloud.appwrite.io/v1') # Your API Endpoint
+client.set_project('<YOUR_PROJECT_ID>') # Your project ID
+
+teams = Teams(client)
+
+result: SsoProvider = teams.create_oidc_sso_provider(
+    team_id = '<TEAM_ID>',
+    name = '<NAME>',
+    roles = [],
+    client_id = '<CLIENT_ID>',
+    client_secret = '<CLIENT_SECRET>',
+    well_known_url = None, # optional
+    authorization_url = None, # optional
+    token_url = None, # optional
+    user_info_url = None, # optional
+    enabled = False # optional
+)
+
+print(result.model_dump())
+```
