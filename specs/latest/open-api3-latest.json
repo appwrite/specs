@@ -159675,6 +159675,22 @@
                         "description": "ID of the original actor performing the impersonation. Present only when the current request is impersonating another user. Internal audit logs attribute the action to this user, while the impersonated target is recorded only in internal audit payload data.",
                         "example": "5e5ea5c16897e",
                         "nullable": true
+                    },
+                    "paymentMethod": {
+                        "type": "integer",
+                        "description": "Default Payment method",
+                        "format": "int32",
+                        "example": 0,
+                        "nullable": true
+                    },
+                    "paymentMethods": {
+                        "type": "array",
+                        "description": "Payment methods",
+                        "items": {
+                            "$ref": "#\/components\/schemas\/paymentMethod"
+                        },
+                        "example": [],
+                        "nullable": true
                     }
                 },
                 "required": [
@@ -159724,7 +159740,9 @@
                     "targets": [],
                     "accessedAt": "2020-10-15T06:38:00.000+00:00",
                     "impersonator": false,
-                    "impersonatorUserId": "5e5ea5c16897e"
+                    "impersonatorUserId": "5e5ea5c16897e",
+                    "paymentMethod": "adkf344dakf",
+                    "paymentMethods": []
                 }
             },
             "preferences": {
@@ -159928,6 +159946,86 @@
                         "description": "Most recent date in ISO 8601 format when the session successfully passed MFA challenge.",
                         "example": "2020-10-15T06:38:00.000+00:00",
                         "default": ""
+                    },
+                    "city": {
+                        "type": "string",
+                        "description": "City",
+                        "example": "Kathmandu",
+                        "nullable": true
+                    },
+                    "timeZone": {
+                        "type": "string",
+                        "description": "Name of timezone",
+                        "example": "Asia\/Kathmandu",
+                        "nullable": true
+                    },
+                    "postalCode": {
+                        "type": "string",
+                        "description": "Postal code",
+                        "example": "44600",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "description": "Latitude",
+                        "format": "double",
+                        "example": 82.345,
+                        "nullable": true
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "description": "Longitude",
+                        "format": "double",
+                        "example": 82.345,
+                        "nullable": true
+                    },
+                    "continentCode": {
+                        "type": "string",
+                        "description": "Continent code in [ISO 3166-1 alpha-2](https:\/\/en.wikipedia.org\/wiki\/List_of_country_codes) two-character format",
+                        "example": "AS",
+                        "nullable": true
+                    },
+                    "weatherCode": {
+                        "type": "string",
+                        "description": "Weather code associated with the session location",
+                        "example": "1000",
+                        "nullable": true
+                    },
+                    "autonomousSystemNumber": {
+                        "type": "string",
+                        "description": "Autonomous System Number (ASN) of the session IP",
+                        "example": "15169",
+                        "nullable": true
+                    },
+                    "autonomousSystemOrganization": {
+                        "type": "string",
+                        "description": "Organization that owns the ASN",
+                        "example": "GOOGLE",
+                        "nullable": true
+                    },
+                    "connectionType": {
+                        "type": "string",
+                        "description": "Connection type of the session IP (e.g. cable, cellular, corporate)",
+                        "example": "cable",
+                        "nullable": true
+                    },
+                    "connectionUsageType": {
+                        "type": "string",
+                        "description": "User type classification of the session IP (e.g. residential, business, hosting)",
+                        "example": "residential",
+                        "nullable": true
+                    },
+                    "connectionOrganization": {
+                        "type": "string",
+                        "description": "Registered organization of the session IP",
+                        "example": "Google LLC",
+                        "nullable": true
+                    },
+                    "isp": {
+                        "type": "string",
+                        "description": "Internet service provider of the session IP",
+                        "example": "Google",
+                        "nullable": true
                     }
                 },
                 "required": [
@@ -159994,7 +160092,20 @@
                         "email"
                     ],
                     "secret": "5e5bb8c16897e",
-                    "mfaUpdatedAt": "2020-10-15T06:38:00.000+00:00"
+                    "mfaUpdatedAt": "2020-10-15T06:38:00.000+00:00",
+                    "city": "Kathmandu",
+                    "timeZone": "Asia\/Kathmandu",
+                    "postalCode": "44600",
+                    "latitude": "82.345",
+                    "longitude": "82.345",
+                    "continentCode": "AS",
+                    "weatherCode": "1000",
+                    "autonomousSystemNumber": "15169",
+                    "autonomousSystemOrganization": "GOOGLE",
+                    "connectionType": "cable",
+                    "connectionUsageType": "residential",
+                    "connectionOrganization": "Google LLC",
+                    "isp": "Google"
                 }
             },
             "device": {
@@ -176733,6 +176844,13 @@
                         "example": 25,
                         "default": 0
                     },
+                    "multiplier": {
+                        "type": "integer",
+                        "description": "Number of base units in one billed unit, such as bytes in a GB. Set only for resources measured in a smaller unit than they are billed in.",
+                        "format": "int32",
+                        "example": 1000000000,
+                        "nullable": true
+                    },
                     "invoiceDesc": {
                         "type": "string",
                         "description": "Description on invoice",
@@ -176754,6 +176872,7 @@
                     "currency": "USD",
                     "price": 5,
                     "value": 25,
+                    "multiplier": 1000000000,
                     "invoiceDesc": ""
                 }
             },
@@ -179883,6 +180002,12 @@
                         "example": true,
                         "default": false
                     },
+                    "backup_recovery": {
+                        "type": "boolean",
+                        "description": "Whether the plan supports the backup and recovery addon",
+                        "example": true,
+                        "default": false
+                    },
                     "ldap": {
                         "type": "boolean",
                         "description": "Whether the plan supports the LDAP addon (project-level)",
@@ -179896,6 +180021,7 @@
                     "premiumGeoDBOrg",
                     "sso",
                     "ssoOrg",
+                    "backup_recovery",
                     "ldap"
                 ],
                 "example": {
@@ -179904,6 +180030,7 @@
                     "premiumGeoDBOrg": true,
                     "sso": true,
                     "ssoOrg": true,
+                    "backup_recovery": true,
                     "ldap": true
                 }
             },
@@ -187690,6 +187817,136 @@
                             }
                         ],
                         "nullable": true
+                    },
+                    "analyticsEvents": {
+                        "type": "object",
+                        "description": "Analytics event additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "reviewCredits": {
+                        "type": "object",
+                        "description": "Review credit additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "screenshotsGenerated": {
+                        "type": "object",
+                        "description": "Generated screenshot additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "databasesWrites": {
+                        "type": "object",
+                        "description": "Database write additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "databasesReads": {
+                        "type": "object",
+                        "description": "Database read additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "embeddingsNomicTokens": {
+                        "type": "object",
+                        "description": "Nomic text embedding token additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "embeddingsMinilmTokens": {
+                        "type": "object",
+                        "description": "MiniLM text embedding token additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "dedicatedDbStorage": {
+                        "type": "object",
+                        "description": "Dedicated database storage additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "dedicatedDbBandwidth": {
+                        "type": "object",
+                        "description": "Dedicated database bandwidth additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "dedicatedDbReplica": {
+                        "type": "object",
+                        "description": "Dedicated database replica additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "dedicatedDbCrossRegionReplica": {
+                        "type": "object",
+                        "description": "Dedicated database cross-region replica additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "dedicatedDbPitr": {
+                        "type": "object",
+                        "description": "Dedicated database point-in-time recovery additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "dedicatedDbExtensions": {
+                        "type": "object",
+                        "description": "Dedicated database extension additional resources",
+                        "allOf": [
+                            {
+                                "$ref": "#\/components\/schemas\/additionalResource"
+                            }
+                        ],
+                        "nullable": true
                     }
                 },
                 "example": {
@@ -187703,7 +187960,20 @@
                     "users": null,
                     "GBHours": null,
                     "imageTransformations": null,
-                    "credits": null
+                    "credits": null,
+                    "analyticsEvents": null,
+                    "reviewCredits": null,
+                    "screenshotsGenerated": null,
+                    "databasesWrites": null,
+                    "databasesReads": null,
+                    "embeddingsNomicTokens": null,
+                    "embeddingsMinilmTokens": null,
+                    "dedicatedDbStorage": null,
+                    "dedicatedDbBandwidth": null,
+                    "dedicatedDbReplica": null,
+                    "dedicatedDbCrossRegionReplica": null,
+                    "dedicatedDbPitr": null,
+                    "dedicatedDbExtensions": null
                 }
             },
             "usageOrganization": {
