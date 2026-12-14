@@ -159677,10 +159677,9 @@
                         "nullable": true
                     },
                     "paymentMethod": {
-                        "type": "integer",
+                        "type": "string",
                         "description": "Default Payment method",
-                        "format": "int32",
-                        "example": 0,
+                        "example": "adkf344dakf",
                         "nullable": true
                     },
                     "paymentMethods": {
@@ -160096,8 +160095,8 @@
                     "city": "Kathmandu",
                     "timeZone": "Asia\/Kathmandu",
                     "postalCode": "44600",
-                    "latitude": "82.345",
-                    "longitude": "82.345",
+                    "latitude": 82.345,
+                    "longitude": 82.345,
                     "continentCode": "AS",
                     "weatherCode": "1000",
                     "autonomousSystemNumber": "15169",
