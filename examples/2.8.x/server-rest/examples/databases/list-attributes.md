@@ -2,6 +2,6 @@
 GET /v1/databases/{databaseId}/collections/{collectionId}/attributes HTTP/1.1
 Host: cloud.appwrite.io
 Accept: application/json
-X-Appwrite-Response-Format: 2.8.0
+X-Appwrite-Response-Format: 2.8.1
 X-Appwrite-Project: <YOUR_PROJECT_ID>
 ```

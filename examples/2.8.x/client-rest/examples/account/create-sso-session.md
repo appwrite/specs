@@ -2,6 +2,6 @@
 GET /v1/account/sessions/sso HTTP/1.1
 Host: cloud.appwrite.io
 Accept: text/html
-X-Appwrite-Response-Format: 2.8.0
+X-Appwrite-Response-Format: 2.8.1
 X-Appwrite-Project: <YOUR_PROJECT_ID>
 ```

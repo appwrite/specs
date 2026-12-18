@@ -81,6 +81,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 executions {
@@ -89,6 +90,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 member {
@@ -97,6 +99,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 realtime {
@@ -105,6 +108,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 realtimeMessages {
@@ -113,6 +117,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 realtimeBandwidth {
@@ -121,6 +126,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 storage {
@@ -129,6 +135,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 users {
@@ -137,6 +144,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 GBHours {
@@ -145,6 +153,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 imageTransformations {
@@ -153,6 +162,7 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 credits {
@@ -161,6 +171,124 @@ mutation {
                     currency
                     price
                     value
+                    multiplier
+                    invoiceDesc
+                }
+                analyticsEvents {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                reviewCredits {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                screenshotsGenerated {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                databasesWrites {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                databasesReads {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                embeddingsNomicTokens {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                embeddingsMinilmTokens {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbStorage {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbBandwidth {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbReplica {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbCrossRegionReplica {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbPitr {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbExtensions {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
                     invoiceDesc
                 }
             }
@@ -234,6 +362,7 @@ mutation {
                 premiumGeoDBOrg
                 sso
                 ssoOrg
+                backup_recovery
                 ldap
             }
             backupPolicies

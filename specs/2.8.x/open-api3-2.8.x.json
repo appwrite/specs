@@ -1,7 +1,7 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "version": "2.8.0",
+        "version": "2.8.1",
         "title": "Appwrite",
         "description": "Appwrite backend as a service cuts up to 70% of the time and costs required for building a modern application. We abstract and simplify common development tasks behind a REST APIs, to help you develop your app in a fast and secure way. For full API documentation and tutorials go to [https:\/\/appwrite.io\/docs](https:\/\/appwrite.io\/docs)",
         "termsOfService": "https:\/\/appwrite.io\/policy\/terms",
@@ -108331,7 +108331,8 @@
                 },
                 "security": [
                     {
-                        "Project": []
+                        "Project": [],
+                        "Fingerprint": []
                     }
                 ],
                 "parameters": [
@@ -108812,7 +108813,8 @@
                 },
                 "security": [
                     {
-                        "Project": []
+                        "Project": [],
+                        "Fingerprint": []
                     }
                 ],
                 "parameters": [
@@ -160658,8 +160660,8 @@
                     "city": "Kathmandu",
                     "timeZone": "Asia\/Kathmandu",
                     "postalCode": "44600",
-                    "latitude": "82.345",
-                    "longitude": "82.345",
+                    "latitude": 82.345,
+                    "longitude": 82.345,
                     "autonomousSystemNumber": "15169",
                     "autonomousSystemOrganization": "GOOGLE",
                     "isp": "Google",
@@ -192553,6 +192555,17 @@
                 "type": "apiKey",
                 "name": "X-Appwrite-Platform",
                 "description": "The platform type (Appwrite or Imagine)",
+                "in": "header",
+                "x-appwrite": {
+                    "platforms": [
+                        "console"
+                    ]
+                }
+            },
+            "Fingerprint": {
+                "type": "apiKey",
+                "name": "X-Appwrite-Console-Fingerprint",
+                "description": "A token the Console generates in the browser to prove a request comes from it",
                 "in": "header",
                 "x-appwrite": {
                     "platforms": [
