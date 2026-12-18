@@ -39,6 +39,19 @@ query {
             factors
             secret
             mfaUpdatedAt
+            city
+            timeZone
+            postalCode
+            latitude
+            longitude
+            continentCode
+            weatherCode
+            autonomousSystemNumber
+            autonomousSystemOrganization
+            connectionType
+            connectionUsageType
+            connectionOrganization
+            isp
         }
         secret
     }

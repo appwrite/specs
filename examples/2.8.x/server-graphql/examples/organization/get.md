@@ -79,6 +79,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 executions {
@@ -87,6 +88,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 member {
@@ -95,6 +97,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 realtime {
@@ -103,6 +106,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 realtimeMessages {
@@ -111,6 +115,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 realtimeBandwidth {
@@ -119,6 +124,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 storage {
@@ -127,6 +133,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 users {
@@ -135,6 +142,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 GBHours {
@@ -143,6 +151,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 imageTransformations {
@@ -151,6 +160,7 @@ query {
                     currency
                     price
                     value
+                    multiplier
                     invoiceDesc
                 }
                 credits {
@@ -159,6 +169,124 @@ query {
                     currency
                     price
                     value
+                    multiplier
+                    invoiceDesc
+                }
+                analyticsEvents {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                reviewCredits {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                screenshotsGenerated {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                databasesWrites {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                databasesReads {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                embeddingsNomicTokens {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                embeddingsMinilmTokens {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbStorage {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbBandwidth {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbReplica {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbCrossRegionReplica {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbPitr {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
+                    invoiceDesc
+                }
+                dedicatedDbExtensions {
+                    name
+                    unit
+                    currency
+                    price
+                    value
+                    multiplier
                     invoiceDesc
                 }
             }
@@ -232,6 +360,7 @@ query {
                 premiumGeoDBOrg
                 sso
                 ssoOrg
+                backup_recovery
                 ldap
             }
             backupPolicies

@@ -3,7 +3,7 @@ POST /v1/documentsdb/{databaseId}/collections/{collectionId}/documents/query HTT
 Host: cloud.appwrite.io
 Content-Type: application/json
 Accept: application/json
-X-Appwrite-Response-Format: 2.8.0
+X-Appwrite-Response-Format: 2.8.1
 X-Appwrite-Project: <YOUR_PROJECT_ID>
 
 {
