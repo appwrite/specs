@@ -2,6 +2,6 @@
 GET /v1/account/tokens/sso HTTP/1.1
 Host: cloud.appwrite.io
 Accept: text/html
-X-Appwrite-Response-Format: 2.8.1
+X-Appwrite-Response-Format: 2.8.2
 X-Appwrite-Project: <YOUR_PROJECT_ID>
 ```
