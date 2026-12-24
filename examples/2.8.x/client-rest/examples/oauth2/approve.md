@@ -3,7 +3,7 @@ POST /v1/oauth2/{project_id}/approve HTTP/1.1
 Host: cloud.appwrite.io
 Content-Type: application/json
 Accept: application/json
-X-Appwrite-Response-Format: 2.8.1
+X-Appwrite-Response-Format: 2.8.2
 
 {
   "grant_id": "<GRANT_ID>",
